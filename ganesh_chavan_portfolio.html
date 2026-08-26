@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganesh Chavan — BIM Engineer &amp; Automation Specialist</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0C;
+  --bg-alt:#0E0E12;
+  --surface:#141418;
+  --border:rgba(255,255,255,.08);
+  --border-hover:rgba(255,138,61,.4);
+  --amber:#FF8A3D;
+  --amber-soft:rgba(255,138,61,.12);
+  --emerald:#34D399;
+  --emerald-soft:rgba(52,211,153,.12);
+  --white:#F7F7F5;
+  --muted:rgba(247,247,245,.55);
+  --muted-dim:rgba(247,247,245,.35);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+@media (pointer:fine){ body, a, button{cursor:none} }
+img,svg{display:block;max-width:100%}
+
+/* progress bar */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--amber);z-index:10000;box-shadow:0 0 8px var(--amber);width:0}
+
+/* custom cursor */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cursor-dot{width:6px;height:6px;background:var(--amber)}
+.cursor-ring{width:32px;height:32px;border:1px solid rgba(255,138,61,.5);transition:width .2s,height .2s,border-color .2s}
+.cursor-ring.hover{width:56px;height:56px;border-color:var(--amber)}
+@media (pointer:coarse){ .cursor-dot,.cursor-ring{display:none} }
+
+/* side nav */
+.side-nav{position:fixed;right:1.8rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.1rem;z-index:500}
+.side-nav-item{display:flex;align-items:center;gap:.6rem;cursor:pointer}
+.side-nav-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap}
+.side-nav-item:hover .side-nav-label{opacity:1;transform:none}
+.side-nav-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s,transform .25s;flex-shrink:0}
+.side-nav-item.active .side-nav-dot{background:var(--amber);transform:scale(1.7)}
+@media (max-width:900px){ .side-nav{display:none} }
+
+/* layout */
+.section{padding:7rem 2rem;position:relative}
+.section.alt{background:var(--bg-alt);border-top:1px solid var(--border)}
+.container{max-width:1080px;margin:0 auto}
+.label{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);margin-bottom:.9rem}
+h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.01em;margin-bottom:1.2rem}
+p{line-height:1.75;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* card base */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.7rem;transition:border-color .3s,box-shadow .3s;will-change:transform}
+.card:hover{border-color:var(--border-hover);box-shadow:0 20px 50px rgba(255,138,61,.08)}
+
+/* ══ HERO ══ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center;padding:2rem;overflow:hidden}
+#netCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;z-index:2;max-width:900px}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--border);border-radius:99px;padding:.4rem 1.1rem;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:2rem;opacity:0;animation:fadeDown .8s .1s forwards}
+.hero-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(3.2rem,11vw,8.5rem);line-height:.95;letter-spacing:-.03em;opacity:0;animation:fadeUp .9s .3s forwards}
+.hero-role{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.05rem,2.4vw,1.5rem);color:var(--amber);margin:1.6rem 0 1rem;min-height:2rem;font-weight:600;opacity:0;animation:fadeUp .9s .55s forwards}
+.cursor-blink{animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-tagline{font-size:1.05rem;color:var(--muted);margin-bottom:2.2rem;opacity:0;animation:fadeUp .9s .75s forwards}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .95s forwards}
+.btn-magnetic{display:inline-flex;align-items:center;gap:.6rem;background:var(--amber);color:#0A0A0C;font-weight:500;padding:.9rem 2rem;border-radius:99px;text-decoration:none;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;transition:box-shadow .2s;box-shadow:0 0 32px rgba(255,138,61,.35)}
+.btn-outline{display:inline-flex;align-items:center;border:1px solid var(--border);color:var(--white);padding:.9rem 2rem;border-radius:99px;text-decoration:none;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;transition:border-color .2s}
+.btn-outline:hover{border-color:var(--amber)}
+.hero-status{font-size:.78rem;color:var(--muted);margin-top:1.8rem;display:flex;align-items:center;gap:.55rem;justify-content:center;opacity:0;animation:fadeUp .9s 1.15s forwards}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);animation:statusPulse 2s ease-in-out infinite}
+@keyframes statusPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.scroll-hint{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-dim);display:flex;flex-direction:column;align-items:center;gap:.6rem;z-index:2;opacity:0;animation:fadeUp .9s 1.4s forwards}
+.scroll-hint span{width:1px;height:34px;background:linear-gradient(var(--amber),transparent);animation:scrollPulse 1.6s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ ABOUT ══ */
+.quick-stats{display:flex;flex-wrap:wrap;gap:2.6rem;margin-top:2.4rem}
+.qstat{display:flex;flex-direction:column}
+.qnum-row{display:flex;align-items:baseline}
+.qnum{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;color:var(--amber);line-height:1}
+.qsuffix{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--amber);margin-left:2px}
+.qstat small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-dim);margin-top:.5rem}
+
+/* ══ EXPERIENCE ══ */
+.timeline{position:relative;padding-left:2.4rem;margin-top:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:.4rem;bottom:.4rem;width:1px;background:linear-gradient(var(--amber),rgba(255,138,61,.08))}
+.t-entry{position:relative;margin-bottom:2.2rem}
+.t-dot{position:absolute;left:-2.4rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.t-period{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.3rem}
+.t-role{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:.2rem;color:var(--white)}
+.t-client{font-size:.82rem;color:var(--muted);margin-bottom:.8rem}
+.t-desc{font-size:.85rem;margin-bottom:.9rem;max-width:60ch}
+.t-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.t-tag{background:var(--amber-soft);border:1px solid var(--border);border-radius:6px;padding:.25rem .7rem;font-size:.72rem;color:rgba(247,247,245,.75)}
+
+/* ══ IMPACT KPI ══ */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2.2rem}
+.kpi-icon{font-size:1.4rem;margin-bottom:.6rem}
+.kpi-num{display:flex;align-items:baseline;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2.1rem;color:var(--emerald);line-height:1}
+.kpi-num .unit{font-size:1.1rem;margin-left:2px}
+.kpi-label{font-size:.85rem;font-weight:500;margin:.4rem 0 .5rem;color:var(--white)}
+.kpi-desc{font-size:.78rem;color:var(--muted);line-height:1.55}
+.kpi-bar{height:2px;background:rgba(52,211,153,.15);border-radius:99px;margin-top:1rem;overflow:hidden}
+.kpi-bar-fill{height:100%;background:var(--emerald);width:0;border-radius:99px;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
+
+/* ══ SKILLS ══ */
+.marquee-wrap{overflow:hidden;margin-top:2.2rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:1rem;width:max-content;animation:scrollX 22s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.skill-chip{display:flex;align-items:center;gap:.55rem;white-space:nowrap;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:.65rem 1.35rem;font-size:.85rem}
+.skill-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.competency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem;margin-top:2.4rem}
+.competency-card h3{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:.5rem;color:var(--white)}
+.competency-card p{font-size:.78rem;line-height:1.55}
+
+/* ══ PROJECTS ══ */
+.builds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.1rem;margin-top:1.6rem}
+.build-tag{display:inline-block;background:var(--emerald-soft);color:var(--emerald);border:1px solid rgba(52,211,153,.3);border-radius:6px;padding:.2rem .7rem;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem}
+.build-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.6rem;color:var(--white)}
+.build-card p{font-size:.85rem;margin-bottom:1rem}
+.build-features{display:flex;flex-wrap:wrap;gap:.4rem}
+.build-feature{font-size:.72rem;color:var(--muted);background:rgba(255,255,255,.04);border-radius:5px;padding:.25rem .65rem}
+.mini-build{padding:1.4rem}
+.mini-build h4{font-family:'Space Grotesk',sans-serif;font-size:.92rem;font-weight:700;margin:.6rem 0 .5rem;color:var(--white);line-height:1.3}
+.mini-build p{font-size:.78rem;line-height:1.55}
+.subsection-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 1rem}
+.onedrive-cta{text-align:center;margin-top:3rem}
+.onedrive-cta p{font-size:.85rem;margin-bottom:1.3rem;color:var(--muted)}
+
+/* ══ EDUCATION ══ */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;margin-top:2.2rem}
+.edu-degree{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.3rem;color:var(--white)}
+.edu-school{font-size:.83rem;color:var(--muted);margin-bottom:.9rem}
+.edu-score{display:inline-block;background:var(--amber-soft);color:var(--amber);border-radius:6px;padding:.3rem .75rem;font-size:.78rem;font-weight:500}
+.achieve-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.achieve-chip{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:.6rem 1.15rem;font-size:.8rem}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:1.1rem;margin-top:1.6rem}
+.proj-card{padding:1.3rem}
+.proj-date{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem}
+.proj-card h4{font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.4rem;color:var(--white)}
+.proj-card p{font-size:.78rem;line-height:1.55}
+.pub-card{padding:1.4rem}
+.pub-journal{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--emerald);margin-bottom:.5rem}
+.pub-card h4{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);line-height:1.35;margin-bottom:.5rem}
+.pub-card p{font-size:.78rem;line-height:1.55}
+
+/* ══ VALUE ══ */
+.value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.2rem}
+.value-icon{font-size:1.5rem;margin-bottom:.7rem}
+.value-card h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--white)}
+.value-card p{font-size:.82rem;line-height:1.6}
+
+/* ══ CONTACT ══ */
+.contact-section{text-align:center}
+.contact-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.6rem);line-height:1.15;margin-bottom:2.4rem}
+.contact-title span{color:var(--amber)}
+.contact-row{display:flex;flex-wrap:wrap;gap:1.1rem;justify-content:center}
+.contact-chip{display:flex;align-items:center;gap:.7rem;padding:.85rem 1.6rem;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--white);text-decoration:none;font-size:.85rem;transition:border-color .2s,transform .2s,box-shadow .2s}
+.contact-chip:hover{border-color:var(--amber);transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,138,61,.15)}
+footer{text-align:center;padding:2.6rem 1rem;font-size:.72rem;letter-spacing:.1em;color:var(--muted-dim);border-top:1px solid var(--border)}
+
+@media(max-width:640px){
+  .section{padding:5rem 1.4rem}
+  .hero-cta{flex-direction:column;align-items:center;width:100%}
+  .btn-magnetic,.btn-outline{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .eyebrow,.hero-name,.hero-role,.hero-tagline,.hero-cta,.hero-status,.scroll-hint{opacity:1!important}
+  .cursor-dot,.cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav class="side-nav" id="sideNav"></nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <canvas id="netCanvas"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">Digital Portfolio · 2026</p>
+    <h1 class="hero-name">GANESH<br>CHAVAN</h1>
+    <div class="hero-role"><span id="roleText"></span><span class="cursor-blink">|</span></div>
+    <p class="hero-tagline">Building smarter systems, not just models.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-magnetic">View My Work <span>→</span></a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-status"><span class="status-dot"></span>Open to new opportunities</div>
+  </div>
+  <div class="scroll-hint">Scroll<span></span></div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="label reveal">About</p>
+    <h2 class="reveal">Engineer by training.<br>Automator by mindset.</h2>
+    <p class="reveal" style="max-width:60ch">BIM Engineer with nearly two years of experience, including a year supporting Intel Semiconductor Fab projects in Arizona — one of the most demanding construction environments in the world. I pair Revit and BIM coordination with Python and Dynamo automation to make engineering workflows faster, more consistent, and easier to scale.</p>
+    <div class="quick-stats reveal">
+      <div class="qstat"><div class="qnum-row"><span class="qnum" data-target="2">0</span></div><small>Years Experience</small></div>
+      <div class="qstat"><div class="qnum-row"><span class="qnum" data-target="11">0</span></div><small>Automations Built</small></div>
+      <div class="qstat"><div class="qnum-row"><span class="qnum" data-target="25">0</span><span class="qsuffix">+</span></div><small>Team Members Led</small></div>
+      <div class="qstat"><div class="qnum-row"><span class="qnum" data-target="95">0</span><span class="qsuffix">%</span></div><small>Fewer Data Errors</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section class="section alt" id="experience">
+  <div class="container">
+    <p class="label reveal">Experience</p>
+    <h2 class="reveal">Where I've Built My Craft</h2>
+    <div class="timeline">
+      <div class="t-entry reveal">
+        <div class="t-dot"></div>
+        <div class="t-period">Jul 2025 — Present</div>
+        <div class="t-role">BIM Engineer, Genesis Tech Engineers</div>
+        <div class="t-client">Client: Intel Semiconductor Fab, Arizona, USA</div>
+        <p class="t-desc">Supporting one of the most technically demanding construction environments in the world — where every model element and coordination decision has to meet exacting precision standards.</p>
+        <div class="t-tags">
+          <span class="t-tag">BIM Automation</span>
+          <span class="t-tag">Parametric Families</span>
+          <span class="t-tag">TPOC Updates</span>
+          <span class="t-tag">3D Updates</span>
+          <span class="t-tag">Issue Resolution</span>
+          <span class="t-tag">Space Matrix</span>
+        </div>
+      </div>
+      <div class="t-entry reveal">
+        <div class="t-dot"></div>
+        <div class="t-period">Jun 2024 — Jul 2025</div>
+        <div class="t-role">BIM Engineer, Indovance Pvt. Ltd.</div>
+        <div class="t-client">Clients: Wilson Residence · Larkin · Frankel · Scotch Hill Solutions</div>
+        <p class="t-desc">Delivered production-grade Revit models and AutoCAD documentation for US residential and commercial projects, from architectural detailing to structural coordination.</p>
+        <div class="t-tags">
+          <span class="t-tag">BIM Modeling</span>
+          <span class="t-tag">Architectural Documentation</span>
+          <span class="t-tag">Annotation & Sheet Setup</span>
+          <span class="t-tag">AutoCAD Drafting</span>
+          <span class="t-tag">Structural Detailing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IMPACT ══ -->
+<section class="section" id="impact">
+  <div class="container">
+    <p class="label reveal">Impact</p>
+    <h2 class="reveal">Results That Speak<br>Louder Than Tools</h2>
+    <div class="kpi-grid">
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">🐍</div><div class="kpi-num"><span data-target="60">0</span><span class="unit">%</span></div><div class="kpi-label">Less Manual Effort</div><div class="kpi-desc">11 automation solutions — 8 Python scripts and 3 Dynamo graphs — cut repetitive BIM work across the project.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="88"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">⚡</div><div class="kpi-num"><span data-target="70">0</span><span class="unit">%</span></div><div class="kpi-label">Faster Processing</div><div class="kpi-desc">Automated workflows cut project processing time, freeing up hours for higher-value engineering work.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="82"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">🎯</div><div class="kpi-num"><span data-target="95">0</span><span class="unit">%</span></div><div class="kpi-label">Fewer Data Errors</div><div class="kpi-desc">Automation replaced manual data entry, nearly eliminating entry mistakes across project deliverables.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="95"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">🌐</div><div class="kpi-num"><span data-target="25">0</span><span class="unit">+</span></div><div class="kpi-label">Global Team Led</div><div class="kpi-desc">Delivered IMP Prep-Work one week ahead of schedule leading 25+ members across multiple locations.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="90"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">🧩</div><div class="kpi-num"><span data-target="30">0</span><span class="unit">%</span></div><div class="kpi-label">Less Rework</div><div class="kpi-desc">Established BIM standards for parametric family creation, improving model consistency project-wide.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="75"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">🎓</div><div class="kpi-num"><span data-target="9">0</span></div><div class="kpi-label">Engineers Trained</div><div class="kpi-desc">Mentored 9 new team members on BIM workflows and project standards, accelerating onboarding.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="70"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">📊</div><div class="kpi-num"><span data-target="4">0</span></div><div class="kpi-label">Dashboards Built</div><div class="kpi-desc">Designed project management dashboards improving tracking, visibility, and faster decision-making.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="65"></div></div></div>
+      <div class="card kpi-card tilt reveal"><div class="kpi-icon">👥</div><div class="kpi-num"><span data-target="10">0</span></div><div class="kpi-label">Member Team Led</div><div class="kpi-desc">Directed a 10-person team implementing TPOC standards and procedures for consistent project quality.</div><div class="kpi-bar"><div class="kpi-bar-fill" data-fill="60"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section class="section alt" id="skills">
+  <div class="container">
+    <p class="label reveal">Skills</p>
+    <h2 class="reveal">Tools I Use, Ways I Think</h2>
+    <div class="marquee-wrap reveal">
+      <div class="marquee-track">
+        <span class="skill-chip"><span class="dot"></span>Python</span>
+        <span class="skill-chip"><span class="dot"></span>Dynamo</span>
+        <span class="skill-chip"><span class="dot"></span>Revit</span>
+        <span class="skill-chip"><span class="dot"></span>BIM360 &amp; ACC</span>
+        <span class="skill-chip"><span class="dot"></span>Navisworks</span>
+        <span class="skill-chip"><span class="dot"></span>AutoCAD</span>
+        <span class="skill-chip"><span class="dot"></span>MS Office</span>
+        <span class="skill-chip"><span class="dot"></span>AI-Assisted Automation</span>
+        <span class="skill-chip"><span class="dot"></span>Python</span>
+        <span class="skill-chip"><span class="dot"></span>Dynamo</span>
+        <span class="skill-chip"><span class="dot"></span>Revit</span>
+        <span class="skill-chip"><span class="dot"></span>BIM360 &amp; ACC</span>
+        <span class="skill-chip"><span class="dot"></span>Navisworks</span>
+        <span class="skill-chip"><span class="dot"></span>AutoCAD</span>
+        <span class="skill-chip"><span class="dot"></span>MS Office</span>
+        <span class="skill-chip"><span class="dot"></span>AI-Assisted Automation</span>
+      </div>
+    </div>
+    <div class="competency-grid">
+      <div class="card competency-card tilt reveal"><h3>Problem Solving</h3><p>Root-cause analysis to resolve critical issues, not just symptoms.</p></div>
+      <div class="card competency-card tilt reveal"><h3>Leadership</h3><p>Led teams up to 25+ members across global time zones.</p></div>
+      <div class="card competency-card tilt reveal"><h3>Communication</h3><p>Translate technical detail into clear, actionable direction.</p></div>
+      <div class="card competency-card tilt reveal"><h3>Process Improvement</h3><p>Turn one-off fixes into repeatable, documented standards.</p></div>
+      <div class="card competency-card tilt reveal"><h3>Quick Learning</h3><p>Comfortable picking up new tools, codebases, and standards fast.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section class="section" id="projects">
+  <div class="container">
+    <p class="label reveal">Automation In Action</p>
+    <h2 class="reveal">Beyond the Resume</h2>
+    <p class="reveal" style="max-width:62ch">Eight automation scripts and four live dashboards built to solve real problems on Intel-scale projects — proof that automation isn't just a resume line.</p>
+
+    <p class="subsection-label reveal">Automation Scripts</p>
+    <div class="builds-grid">
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">pyRevit</span>
+        <h4>Family Revision Sync System</h4>
+        <p>Weekly automation syncing 12,000+ families across 1,000+ Intel project files — reloads only the latest revisions, zero manual effort.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">pyRevit</span>
+        <h4>CAD-to-Family Generator</h4>
+        <p>Converts AutoCAD 2D drawings straight into standardized Revit families, accelerating repetitive family creation.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">pyRevit</span>
+        <h4>Family Standards Compliance Tool</h4>
+        <p>Auto-updates Identity Data and View Settings — revisions, authorship, component IDs — keeping every family Intel-standard compliant.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Dynamo</span>
+        <h4>TPOC Automation (FDS-Driven)</h4>
+        <p>Extracts data directly from Intel Facility Data Sheets and writes it into TPOC parameters, improving accuracy and cutting manual entry.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Python</span>
+        <h4>Excel Project Data Manager</h4>
+        <p>Reads, validates, and updates engineering project data in Excel — replacing manual spreadsheet upkeep with one script.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Python</span>
+        <h4>Family Ownership Extraction Tool</h4>
+        <p>Maps Security IDs to user names to generate structured family-ownership reports for auditing and accountability.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Python · Tkinter</span>
+        <h4>Revit Backup Cleanup Utility</h4>
+        <p>Identifies and safely removes unnecessary Revit backup files from project directories, freeing storage and keeping folders organized.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Dynamo</span>
+        <h4>TPOC Parameter Updater</h4>
+        <p>The first Dynamo automation on the project — batch-updated TPOC parameters across families and laid the foundation for every automation that followed.</p>
+      </div>
+    </div>
+
+    <p class="subsection-label reveal">Dashboards &amp; Analytics</p>
+    <div class="builds-grid">
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Excel</span>
+        <h4>Team Daily Progress Dashboard</h4>
+        <p>Real-time visibility into each team member's daily output, workload, and pending tasks.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Excel</span>
+        <h4>IMO Progress Monitoring Dashboard</h4>
+        <p>Tracks IMO deliverables across every stage — complete, ongoing, pending, overdue — so bottlenecks surface early.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Excel</span>
+        <h4>Multi-Scope Project Status Dashboard</h4>
+        <p>One view of every Intel project scope — completion %, pending work, health — for faster decisions.</p>
+      </div>
+      <div class="card mini-build tilt reveal">
+        <span class="build-tag">Excel</span>
+        <h4>Family QC &amp; Error Analytics Dashboard</h4>
+        <p>Tracks QC status and error trends for the Family Creation Team, turning recurring issues into process fixes.</p>
+      </div>
+    </div>
+
+    <div class="onedrive-cta reveal">
+      <p>Want the full picture? Certificates, detailed write-ups, and project files are all in one place.</p>
+      <a href="https://1drv.ms/f/c/342685d51f1a1c71/IgAsHCGSAe_-SqrYTZCGP0UvARASUww-aCnK44qHIDxjwGc?e=GwxD7s" target="_blank" rel="noopener noreferrer" class="btn-magnetic">📁 View Certificates &amp; Full Portfolio <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section class="section alt" id="education">
+  <div class="container">
+    <p class="label reveal">Education</p>
+    <h2 class="reveal">Strong Fundamentals</h2>
+    <div class="edu-grid">
+      <div class="card edu-card tilt reveal">
+        <div class="edu-degree">B.Tech, Civil Engineering</div>
+        <div class="edu-school">SKN Sinhgad College of Engineering, Pandharpur · 2025</div>
+        <span class="edu-score">CGPA 9.32</span>
+      </div>
+      <div class="card edu-card tilt reveal">
+        <div class="edu-degree">Diploma, Civil Engineering</div>
+        <div class="edu-school">Karmayogi Institute of Technology, Pandharpur · 2022</div>
+        <span class="edu-score">88.63%</span>
+      </div>
+    </div>
+    <div class="achieve-row reveal">
+      <div class="achieve-chip">🏆 7 Awards (3 Winner, 4 Runner-Up)</div>
+      <div class="achieve-chip">📄 2 Research Papers Published</div>
+      <div class="achieve-chip">🎓 ₹50,000 IIT Delhi Sponsorship</div>
+      <div class="achieve-chip">📜 Patent Filed — Sustainable Soak Pit</div>
+    </div>
+
+    <p class="subsection-label reveal">Academic Projects</p>
+    <div class="proj-grid">
+      <div class="card proj-card tilt reveal">
+        <div class="proj-date">2024</div>
+        <h4>Sustainable Soak Pit</h4>
+        <p>Eco-friendly rural wastewater system using bagasse ash and bamboo reinforcement — implemented in Korti Village for ~80 residents. Patent filed.</p>
+      </div>
+      <div class="card proj-card tilt reveal">
+        <div class="proj-date">2024</div>
+        <h4>G+10 Residential Building Design</h4>
+        <p>Full structural analysis and design of a 10-storey RCC building using ETABS and IS Code standards.</p>
+      </div>
+      <div class="card proj-card tilt reveal">
+        <div class="proj-date">2023</div>
+        <h4>Bhima River Water Quality Study</h4>
+        <p>Comparative pollution analysis at river entry and exit points to assess urban impact on water quality.</p>
+      </div>
+      <div class="card proj-card tilt reveal">
+        <div class="proj-date">2021–22</div>
+        <h4>Pandharpur Waste Management System</h4>
+        <p>City-wide solid waste study leading to a Modern Engineering Landfill System design.</p>
+      </div>
+    </div>
+
+    <p class="subsection-label reveal">Research Publications</p>
+    <div class="proj-grid">
+      <div class="card pub-card tilt reveal">
+        <span class="pub-journal">IJARSET · April 2025</span>
+        <h4>Design &amp; Development of Sustainable Soak Pit</h4>
+        <p>Eco-friendly rural sanitation system with measurable cost and carbon-footprint reduction.</p>
+      </div>
+      <div class="card pub-card tilt reveal">
+        <span class="pub-journal">IJARESM · April 2022</span>
+        <h4>Treatment Process for Integrated Waste Management, Pandharpur City</h4>
+        <p>Data-driven waste characterization and landfill design methodology.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALUE ══ -->
+<section class="section" id="value">
+  <div class="container">
+    <p class="label reveal">What I Bring</p>
+    <h2 class="reveal">How This Helps Your Team</h2>
+    <div class="value-grid">
+      <div class="card value-card tilt reveal"><div class="value-icon">⚡</div><h3>Faster Delivery</h3><p>Automation cuts manual hours so projects move quicker without adding headcount.</p></div>
+      <div class="card value-card tilt reveal"><div class="value-icon">🎯</div><h3>Fewer Errors, Less Rework</h3><p>Standards and parametric libraries catch mistakes before they cost time or money.</p></div>
+      <div class="card value-card tilt reveal"><div class="value-icon">🧩</div><h3>Systems That Scale</h3><p>I build repeatable workflows and documentation, not one-off fixes only I understand.</p></div>
+      <div class="card value-card tilt reveal"><div class="value-icon">👥</div><h3>Team Multiplier</h3><p>Trained and led teams of up to 25+ — I make the engineers around me faster too.</p></div>
+      <div class="card value-card tilt reveal"><div class="value-icon">🏭</div><h3>Proven Under Pressure</h3><p>Delivered on a world-class semiconductor fab project, where precision isn't optional.</p></div>
+      <div class="card value-card tilt reveal"><div class="value-icon">📈</div><h3>Ready to Grow With You</h3><p>Comfortable adapting BIM practices to a new industry, team, and set of standards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="section contact-section alt" id="contact">
+  <div class="container">
+    <p class="label reveal" style="text-align:center">Let's Connect</p>
+    <h2 class="contact-title reveal">Let's build something<br><span>worth automating.</span></h2>
+    <div class="contact-row reveal">
+      <a href="mailto:ganeshchavan27@outlook.com" class="contact-chip">✉️ ganeshchavan27@outlook.com</a>
+      <a href="tel:+919322526001" class="contact-chip">📞 +91 93225 26001</a>
+      <a href="https://www.linkedin.com/in/ganesh-chavan-580704262?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="contact-chip">💼 linkedin.com/in/ganesh-chavan-580704262</a>
+      <a href="https://1drv.ms/f/c/342685d51f1a1c71/IgAsHCGSAe_-SqrYTZCGP0UvARASUww-aCnK44qHIDxjwGc?e=GwxD7s" target="_blank" rel="noopener noreferrer" class="contact-chip">📁 Certificates &amp; Projects</a>
+    </div>
+  </div>
+</section>
+
+<footer>Ganesh Gorakh Chavan — BIM Engineer &amp; Automation Specialist · Digital Portfolio 2026</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'), i*60);
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Counters
+const counterIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.target);
+    let cur = 0;
+    const step = target/50;
+    const t = setInterval(()=>{
+      cur = Math.min(cur+step, target);
+      el.textContent = Math.round(cur);
+      if(cur>=target) clearInterval(t);
+    }, 25);
+    counterIO.unobserve(el);
+  });
+}, {threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>counterIO.observe(el));
+
+// KPI bar fill
+const barIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width = e.target.dataset.fill + '%';
+      barIO.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.kpi-bar-fill').forEach(el=>barIO.observe(el));
+
+// Progress bar
+const pb = document.getElementById('progressBar');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const pct = h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  pb.style.width = pct + '%';
+});
+
+// Side nav
+const sectionIds = ['home','about','experience','impact','skills','projects','education','value','contact'];
+const sectionLabels = ['Home','About','Experience','Impact','Skills','Projects','Education','Value','Contact'];
+const navEl = document.getElementById('sideNav');
+sectionIds.forEach((id,i)=>{
+  const item = document.createElement('div');
+  item.className = 'side-nav-item';
+  item.innerHTML = '<span class="side-nav-label">'+sectionLabels[i]+'</span><span class="side-nav-dot"></span>';
+  item.addEventListener('click', ()=>{
+    const target = document.getElementById(id);
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+  navEl.appendChild(item);
+});
+const navItems = navEl.querySelectorAll('.side-nav-item');
+const sectionIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx = sectionIds.indexOf(e.target.id);
+      if(idx>=0) navItems.forEach((it,i)=>it.classList.toggle('active', i===idx));
+    }
+  });
+}, {rootMargin:"-45% 0px -45% 0px", threshold:0});
+sectionIds.forEach(id=>{
+  const el = document.getElementById(id);
+  if(el) sectionIO.observe(el);
+});
+
+// Custom cursor (fine pointer only)
+if(window.matchMedia('(pointer:fine)').matches){
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left = mx+'px'; dot.style.top = my+'px';
+  });
+  (function loop(){
+    rx += (mx-rx)*.15; ry += (my-ry)*.15;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.tilt,.side-nav-item').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>ring.classList.add('hover'));
+    el.addEventListener('mouseleave', ()=>ring.classList.remove('hover'));
+  });
+}
+
+// Tilt cards
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const rotX = ((y - r.height/2) / (r.height/2)) * -6;
+    const rotY = ((x - r.width/2) / (r.width/2)) * 6;
+    card.style.transform = 'perspective(700px) rotateX('+rotX+'deg) rotateY('+rotY+'deg) translateY(-4px)';
+  });
+  card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+});
+
+// Magnetic button
+document.querySelectorAll('.btn-magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove', e=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
+    btn.style.transform = 'translate('+(x*.25)+'px, '+(y*.25)+'px)';
+  });
+  btn.addEventListener('mouseleave', ()=>{ btn.style.transform=''; });
+});
+
+// Role cycling typewriter
+const roles = ['BIM Engineer','Python Automation Specialist','Dynamo Developer','Workflow Optimizer'];
+const roleEl = document.getElementById('roleText');
+let ri=0, ci=0, deleting=false;
+function typeLoop(){
+  const word = roles[ri];
+  if(!deleting){
+    ci++;
+    roleEl.textContent = word.slice(0,ci);
+    if(ci===word.length){ deleting=true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    ci--;
+    roleEl.textContent = word.slice(0,ci);
+    if(ci===0){ deleting=false; ri=(ri+1)%roles.length; }
+  }
+  setTimeout(typeLoop, deleting?40:80);
+}
+typeLoop();
+
+// Particle network canvas
+const canvas = document.getElementById('netCanvas');
+const ctx = canvas.getContext('2d');
+let w,h,nodes=[];
+function resizeCanvas(){
+  const hero = document.getElementById('home');
+  w = canvas.width = hero.offsetWidth;
+  h = canvas.height = hero.offsetHeight;
+}
+function initNodes(){
+  nodes = [];
+  const count = Math.min(55, Math.floor((w*h)/22000));
+  for(let i=0;i<count;i++){
+    nodes.push({x:Math.random()*w, y:Math.random()*h, vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25});
+  }
+}
+function drawNetwork(){
+  ctx.clearRect(0,0,w,h);
+  nodes.forEach(n=>{
+    n.x += n.vx; n.y += n.vy;
+    if(n.x<0||n.x>w) n.vx*=-1;
+    if(n.y<0||n.y>h) n.vy*=-1;
+  });
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const a=nodes[i], b=nodes[j];
+      const dx=a.x-b.x, dy=a.y-b.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<130){
+        ctx.strokeStyle = 'rgba(255,138,61,'+((1-dist/130)*.18)+')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      }
+    }
+  }
+  nodes.forEach(n=>{
+    ctx.fillStyle = 'rgba(255,138,61,.6)';
+    ctx.beginPath(); ctx.arc(n.x,n.y,1.6,0,Math.PI*2); ctx.fill();
+  });
+  requestAnimationFrame(drawNetwork);
+}
+window.addEventListener('resize', ()=>{ resizeCanvas(); initNodes(); });
+resizeCanvas(); initNodes(); drawNetwork();
+</script>
+</body>
+</html>
