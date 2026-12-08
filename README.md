@@ -2,7 +2,7 @@
 
 Live site: **https://ganies27.github.io/portfolio/**
 
-Portfolio of a BIM Engineer working at the intersection of **BIM and AI**: Revit API and pyRevit tools, MCP-driven Revit modeling, AI output evaluation, and the Python/Dynamo automations behind an Intel semiconductor fab project.
+Portfolio of a BIM Engineer who automates BIM work with **AI, APIs and code**: Revit API, C# and pyRevit tools, MCP-driven AI modeling in Revit, validation of AI output, and the Python/Dynamo automations behind an Intel semiconductor fab project.
 
 ## What's on the site
 - **3D hero** — a WebGL building that assembles floor by floor while an AI scan plane checks it (drag to orbit)
